@@ -40,7 +40,7 @@
   const CAP = {
     schedule: 'Your week at a glance, with quizzes and exams placed on the right day.',
     cms: 'Each course has its own colour, and a mark when there is something new.',
-    grades: 'Midterms first, coursework one click away.',
+    grades: 'Every course at a glance, with midterms one click away.',
     mail: 'Your GUC inbox, with folders in one row and room to read.',
   };
   const seg = $('.seg'), on = seg.querySelector('.on'), tabs = [...seg.querySelectorAll('button')], pic = $('#pic');
