@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b0507"/><stop offset=".55" stop-color="#1c080f"/><stop offset="1" stop-color="#5e2733"/>
+    </linearGradient>
+    <linearGradient id="g" x1="130" y1="330" x2="400" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b3173a"/><stop offset=".45" stop-color="#f2452b"/><stop offset=".78" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffd2a3"/>
+    </linearGradient>
+    <radialGradient id="heat" cx="400" cy="262" r="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6a35" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a35" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <clipPath id="sq"><rect width="512" height="512" rx="124"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#heat)"/>
+    <path d="M347 165A124 124 0 1 0 380 262H272" fill="none" stroke="#ff4a2a" stroke-opacity=".75" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M347 165A124 124 0 1 0 380 262H272" fill="none" stroke="url(#g)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="2" y="2" width="508" height="508" rx="122" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="4"/>
+</svg>

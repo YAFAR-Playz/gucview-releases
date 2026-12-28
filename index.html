@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html data-soon lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUCView: GUC portal, CMS and mail in one app</title>
+<meta name="description" content="A free Mac and Windows app for GUC students. Schedule, grades, CMS files and mail in one calm place. An independent student app, not official GUC.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="GUCView">
+<meta property="og:description" content="Your GUC portal, CMS and mail in one calm app. Free for Mac and Windows.">
+<meta property="og:image" content="https://gucview.pages.dev/img/share.png">
+<meta property="og:url" content="https://gucview.pages.dev/">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="afterglow/tokens.css">
+<link rel="stylesheet" href="afterglow/afterglow.css">
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="img/logo.svg" alt="" width="32" height="32">GUCView</a>
+  <nav aria-label="Page"><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#new">What's new</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <ag-gradient preset="ember" speed="1.7" aria-hidden="true"></ag-gradient>
+  <div class="say">
+    <h1><span class="w">Your</span> <span class="w">whole</span> <span class="w">semester,</span> <span class="w">in</span> <span class="w">one</span> <span class="w">calm</span> <span class="w">place.</span></h1>
+    <p>GUCView brings your GUC portal, CMS and mail into one app for Mac and Windows.</p>
+    <div class="get">
+      <a class="btn" id="get" href="#install">Download GUCView</a>
+      <p id="under">Free. Mac or Windows.</p>
+    </div>
+    <p class="also" id="also"><a data-os="mac" href="#">Mac</a><a data-os="win" href="#">Windows</a></p>
+  </div>
+  <div class="stage"><figure class="shot" id="lift"><img src="img/dark-home.webp" fetchpriority="high" width="1800" height="1181" alt="GUCView's Home screen: today's classes, new CMS files and unread mail"></figure>
+    <div class="pings" aria-hidden="true">
+      <div class="ping"><ag-gradient still preset="tide"></ag-gradient><p><b>Lecture 9 – Normal forms</b>New in Databases I</p></div>
+      <div class="ping"><ag-gradient still preset="opal"></ag-gradient><p><b>Quiz 3 hall distribution</b>New email</p></div>
+      <div class="ping"><ag-gradient still preset="moss"></ag-gradient><p><b>Lab 6 – Filters</b>Saved to your folder</p></div>
+    </div>
+  </div>
+</section>
+<p class="indie">GUCView is an independent student app. It is not made, run or endorsed by the German University in Cairo.</p>
+
+<section class="tour" aria-labelledby="t-tour">
+  <h2 id="t-tour" data-in>Everything GUC, without the ten tabs</h2>
+  <div class="seg" data-in role="tablist" aria-label="Screens">
+    <button role="tab" id="tab-schedule" aria-controls="view" aria-selected="true">Schedule</button>
+    <button role="tab" id="tab-cms" aria-controls="view" aria-selected="false" tabindex="-1">CMS</button>
+    <button role="tab" id="tab-grades" aria-controls="view" aria-selected="false" tabindex="-1">Grades</button>
+    <button role="tab" id="tab-mail" aria-controls="view" aria-selected="false" tabindex="-1">Mail</button>
+    <div class="on" aria-hidden="true"><span>Schedule</span><span>CMS</span><span>Grades</span><span>Mail</span></div>
+  </div>
+  <div id="view" data-in role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+    <p id="cap">Your week at a glance, with quizzes and exams placed on the right day.</p>
+    <figure class="shot" id="frame"><img id="pic" data-shot="schedule" src="img/dark-schedule.webp" width="1800" height="1181" alt="The Schedule screen"></figure>
+  </div>
+  <p class="note">Screenshots show an invented student.</p>
+</section>
+
+<section class="does" aria-label="What it does">
+  <article class="wide" data-in><ag-gradient preset="tide" speed="1.6" aria-hidden="true"></ag-gradient>
+    <div><h3>New lectures land in your folder</h3><p>Choose your courses once. GUCView checks the CMS while it is open and saves new slides, sheets and solutions into tidy course folders.</p></div>
+    <div class="scene drop" aria-hidden="true"><i>Lecture 9.pdf</i><i>Practice sheet 8.pdf</i><i>Lab 6 manual.pdf</i><b><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.2 2.5H18.5A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>Databases I</b></div></article>
+  <article data-in><div class="scene deck"><ag-lens-carousel label="New files, an example" card=".5"><ag-slide preset="tide" heading="Lecture 9 – Normal forms" meta="CSEN501"></ag-slide><ag-slide preset="opal" heading="Practice sheet 8" meta="CSEN502"></ag-slide><ag-slide preset="moss" heading="Lab 6 – Filters" meta="DMET501"></ag-slide><ag-slide preset="sol" heading="Lecture 10 – Routing" meta="CSEN503"></ag-slide><ag-slide preset="copper" heading="Solution 7" meta="MATH501"></ag-slide></ag-lens-carousel></div><h3>See what is new</h3><p>Files you have not opened yet are marked, so nothing slips past you before a quiz.</p></article>
+  <article data-in><div class="scene post" aria-hidden="true"><ul><li class="fresh"><b>Databases Teaching Team</b>Quiz 3 hall distribution</li><li><b>Student Affairs</b>Final exam seats are published</li><li><b>Library</b>Your loan is due on Thursday</li></ul></div><h3>Mail that keeps up</h3><p>Read, reply, attach and search your GUC inbox. Get a notification when something arrives, or turn that off.</p></article>
+  <article data-in><div class="scene rings" aria-hidden="true"><span style="--v:89;--c:var(--ag-success)"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><b data-n="89">89%</b></span><span style="--v:71;--c:#d8910f"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><b data-n="71">71%</b></span><span style="--v:93;--c:var(--ag-success)"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><b data-n="93">93%</b></span></div><h3>Grades, transcript, attendance</h3><p>The portal pages you check most, laid out so you can read them in a second.</p></article>
+  <article data-in><div class="scene upd" aria-hidden="true"><div><span>Downloading update</span><span>Update ready<b>Restart</b></span><i></i></div></div><h3>Keeps itself up to date</h3><p>Download it once. Updates arrive in the background and go in when you restart or quit.</p></article>
+</section>
+
+<section class="install" id="install" aria-labelledby="t-install">
+  <h2 id="t-install" data-in>Install</h2>
+  <p class="lead" data-in>It installs for you only and never asks for an administrator.</p>
+  <div class="two">
+    <article id="for-mac" data-in>
+      <h3>Mac</h3>
+      <ol>
+        <li>Open the download and drag GUCView into Applications.</li>
+        <li>Open it. The first time, macOS says it could not check the app.</li>
+        <li>Go to System Settings, then Privacy &amp; Security, and choose Open Anyway next to GUCView.</li>
+      </ol>
+      <p class="why">Why the question? Apple checks apps from developers who pay for its yearly membership. GUCView is free and has not been checked by Apple. You allow this one app, once, and your Mac's protection stays on. <a href="https://support.apple.com/guide/mac-help/mh40616/mac" rel="noopener">Apple explains it here</a>.</p>
+      <p><a class="btn soft" data-os="mac" href="#">Download for Mac</a></p>
+      <p class="req">macOS 12 or newer. One download for Apple chip and Intel.</p>
+    </article>
+    <article id="for-win" data-in>
+      <h3>Windows</h3>
+      <ol id="win-steps">
+        <li>Open the download. GUCView installs and starts by itself.</li>
+        <li>Windows may say it does not recognise the app, because the installer is not signed.</li>
+        <li>Only continue if you downloaded it from this page.</li>
+      </ol>
+      <p class="why" id="win-why">Rather not see that? A Microsoft Store version is planned. Store apps are checked and signed by Microsoft.</p>
+      <p><a class="btn soft" data-os="win" href="#">Download for Windows</a></p>
+      <p class="req">Windows 10 or newer, 64-bit.</p>
+    </article>
+  </div>
+</section>
+
+<section class="priv" id="privacy" aria-labelledby="t-priv">
+  <h2 id="t-priv" data-in>Your login stays between you and GUC</h2>
+  <dl>
+    <div data-in><dt>Your password</dt><dd>Sent only to GUC's own servers to sign you in. If you choose "Keep me signed in", it is saved on your computer, encrypted with your Mac's Keychain or Windows' own protection. Signing out deletes it.</dd></div>
+    <div data-in><dt>Your grades and mail</dt><dd>Loaded straight from GUC to your computer. GUCView keeps a copy of recent pages and your message list there so it opens quickly. Signing out deletes that copy.</dd></div>
+    <div data-in><dt>No tracking</dt><dd>There are no GUCView accounts, ads or analytics. We never receive your login, grades or mail.</dd></div>
+    <div data-in><dt>Who the app talks to</dt><dd>GUC's portal, CMS and mail, and GitHub to look for updates. As with any website, GitHub can see your internet address when it does. Pictures that emails load from elsewhere are blocked, so senders cannot tell you opened them.</dd></div>
+    <div data-in><dt>What it may ask for</dt><dd>Permission to show notifications, and to save in the folder you choose for course files. It never uses your camera, microphone, contacts or location.</dd></div>
+  </dl>
+</section>
+
+<section class="news" id="new" aria-labelledby="t-new">
+  <h2 id="t-new" data-in>What's new</h2>
+  <!--NOTES-->
+  <h3>Version 1.1.0</h3>
+  <ul>
+    <li>A new look: a calm dark theme, a matching light one, and colour that comes from moving gradients</li>
+    <li>Every course has its own colour and artwork, in the schedule, on the CMS and on Home</li>
+    <li>Mail is simpler: folders in one row, then your messages</li>
+    <li>Viewing or saving a CMS file marks it as seen, so "new" means new</li>
+    <li>GUCView now updates itself. Updates download quietly and go in when you restart or quit</li>
+    <li>Auto-download uses the semester and course folders you already have, short names included, and does not download files you saved yourself</li>
+    <li>An unfinished email is never thrown away when you close the app</li>
+    <li>Grades opens on all your courses at a glance, with midterms one tap away</li>
+    <li>When a teacher replaces a file, you get the new version. A copy with your own notes on it is always kept</li>
+    <li>Much smaller. One Mac download still fits every Mac, and after installing it keeps only the half your Mac uses</li>
+  </ul>
+  <!--/NOTES-->
+  <!--OLDER-->
+  <details>
+  <summary>Earlier versions</summary>
+  <h3>Version 1.0.3</h3>
+  <ul>
+    <li>Fixes for downloads, security and motion</li>
+  </ul>
+  </details>
+  <!--/OLDER-->
+</section>
+</main>
+
+<footer>
+  <p><strong>GUCView</strong> <span id="ver"><!--VERSION-->Version 1.1.0<!--/VERSION--></span></p>
+  <p>An independent student app. Not affiliated with the German University in Cairo. Names belong to their owners.</p>
+</footer>
+<script src="afterglow/afterglow.global.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

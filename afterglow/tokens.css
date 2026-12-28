@@ -1,0 +1,70 @@
+/* Afterglow — generated from tokens.json */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ag-canvas: #fcfcfc;
+  --ag-ground: #f2f2f2;
+  --ag-surface: #ffffff;
+  --ag-hairline: #ececec;
+  --ag-ink: #0a0a0b;
+  --ag-ink-soft: #4a4a4d;
+  --ag-ink-muted: #6a6a6e;
+  --ag-action: #000a10;
+  --ag-on-action: #ffffff;
+  --ag-link: #1675a8;
+  --ag-plum: #6b4a7e;
+  --ag-success: #1f9d3d;
+  --ag-soft-top: #e4e4e4;
+  --ag-soft-bottom: #fafafa;
+  --ag-hue-ember: #e8492f;
+  --ag-hue-opal: #fd63e4;
+  --ag-hue-tide: #4043f6;
+  --ag-hue-iris: #9a5cfb;
+  --ag-hue-sol: #f0b21a;
+  --ag-shadow-card: 0 8px 24px rgba(0,0,0,0.045);
+  --ag-shadow-soft: inset 0 3px 6px rgba(0,0,0,0.07), inset 0 -3px 3px #ffffff, 0 5px 12px rgba(0,0,0,0.06);
+  --ag-shadow-glass: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ag-canvas: #050608;
+  --ag-ground: #0e1013;
+  --ag-surface: #191c21;
+  --ag-hairline: #2a2e35;
+  --ag-ink: #f5f6f7;
+  --ag-ink-soft: #b9bdc4;
+  --ag-ink-muted: #969ba4;
+  --ag-action: #f5f6f7;
+  --ag-on-action: #0a0a0b;
+  --ag-link: #62b8e6;
+  --ag-plum: #c3a3d6;
+  --ag-success: #2ba84a;
+  --ag-soft-top: #15181c;
+  --ag-soft-bottom: #2b3037;
+  --ag-shadow-card: 0 8px 24px rgba(0,0,0,0.35);
+  --ag-shadow-soft: inset 0 3px 6px rgba(0,0,0,0.4), inset 0 -1px 1px rgba(255,255,255,0.14), 0 5px 12px rgba(0,0,0,0.3);
+}
+:root {
+  --ag-space-1: 6px;
+  --ag-space-2: 8px;
+  --ag-space-3: 12px;
+  --ag-space-4: 16px;
+  --ag-space-5: 24px;
+  --ag-space-6: 28px;
+  --ag-space-7: 40px;
+  --ag-radius-icon: 11px;
+  --ag-radius-media: 14px;
+  --ag-radius-card: 24px;
+  --ag-radius-screen: 36px;
+  --ag-radius-pill: 999px;
+  --ag-dur-press: 160ms;
+  --ag-dur-glide: 1750ms;
+  --ag-dur-drip: 2750ms;
+  --ag-ease-glide: cubic-bezier(0.25, 0.5, 0, 1);
+  --ag-ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-ag-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+.ag-title { font: 500 24px/28px var(--font-ag-sans); letter-spacing: -0.04em; }
+.ag-heading { font: 600 16px/20px var(--font-ag-sans); letter-spacing: -0.03em; }
+.ag-label { font: 500 16px/20px var(--font-ag-sans); letter-spacing: -0.02em; }
+.ag-body { font: 400 13px/18px var(--font-ag-sans); letter-spacing: -0.01em; }
+.ag-label-sm { font: 500 13px/16px var(--font-ag-sans); letter-spacing: -0.01em; }
