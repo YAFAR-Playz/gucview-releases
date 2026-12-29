@@ -33,40 +33,34 @@
   }
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const src = (v) => `img/dark-${v}.webp`;
 
-  // Tour: the chosen tab glides, the picture cross-fades, and a quick second click simply wins.
-  // From the keyboard both change at once: motion would only be in the way.
-  const CAP = {
-    schedule: 'Your week at a glance, with quizzes and exams placed on the right day.',
-    cms: 'Each course has its own colour, and a mark when there is something new.',
-    grades: 'Every course at a glance, with midterms one click away.',
-    mail: 'Your GUC inbox, with folders in one row and room to read.',
-  };
-  const seg = $('.seg'), on = seg.querySelector('.on'), tabs = [...seg.querySelectorAll('button')], pic = $('#pic');
+  // Tour: the app window stays still, as the real one does, and only its screen changes. The new screen sweeps in over
+  // the old one, which stays solid underneath, so nothing dims or flashes. A quick second click carries on from where it is.
+  // From the keyboard everything changes at once: motion would only be in the way.
+  const seg = $('.seg'), on = seg.querySelector('.on'), tabs = [...seg.querySelectorAll('button')], shots = [...document.querySelectorAll('#frame img')], caps = [...document.querySelectorAll('#cap span')];
   const place = () => { const b = seg.querySelector('[aria-selected=true]'), left = b.offsetLeft - 4; on.style.setProperty('--l', left + 'px'); on.style.setProperty('--r', on.offsetWidth - left - b.offsetWidth + 'px'); };
-  let turn = 0;
+  let turn = 0, solid = shots[0], top = 1; // `solid` is the finished screen everything else fades over
+  const z = (o) => +o.style.zIndex || 0;
+  // A finished screen hides whatever is under it, so that can go without anyone seeing
+  const settle = (img, all) => { solid = img; shots.forEach((o) => { if (o !== img && (all || z(o) < z(img))) { o.style.transition = 'none'; o.classList.remove('now'); void o.offsetWidth; o.style.transition = ''; } }); };
+  shots.forEach((o) => o.addEventListener('transitionend', (e) => { if (/mask-position|opacity/.test(e.propertyName) && o.classList.contains('now') && o !== solid) settle(o); }));
   async function show(tab, soft = true) {
+    const v = tab.id.slice(4), mine = ++turn, img = shots.find((o) => o.dataset.v === v);
     seg.classList.toggle('glide', soft);
-    const v = tab.id.slice(4), mine = ++turn, dir = Math.sign(tabs.indexOf(tab) - tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')) || 1;
     tabs.forEach((t) => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
-    place(); $('#view').setAttribute('aria-labelledby', tab.id); $('#cap').textContent = CAP[v];
-    const next = new Image(); next.src = src(v); try { await next.decode(); } catch {}
+    place(); $('#view').setAttribute('aria-labelledby', tab.id);
+    img.loading = 'eager'; try { await img.decode(); } catch {} // never fade in a half-loaded picture
     if (mine !== turn) return;
-    document.querySelectorAll('.leaving').forEach((e) => e.remove());
-    if (soft) {
-      const old = pic.cloneNode(); old.removeAttribute('id'); old.removeAttribute('data-shot'); old.alt = ''; old.className = 'leaving'; pic.after(old);
-      // The old screen drifts off one way while the new one follows it in. A little blur keeps the two from reading as doubled text.
-      const move = still.matches ? 0 : 36, time = still.matches ? 200 : 620, easing = 'cubic-bezier(.16, 1, .3, 1)';
-      old.animate({ opacity: [1, 0], filter: ['blur(0)', 'blur(6px)'], transform: ['none', `translateX(${-dir * move}px)`] }, { duration: time * .7, easing, fill: 'forwards' });
-      if (move) pic.animate({ opacity: [.2, 1], transform: [`translateX(${dir * move}px)`, 'none'] }, { duration: time, easing });
-      setTimeout(() => old.remove(), time * .7 + 20);
-    }
-    pic.dataset.shot = v; pic.src = next.src; pic.alt = `The ${tab.textContent} screen`;
+    [...shots, ...caps].forEach((o) => (o.dataset.v === v ? o.removeAttribute('aria-hidden') : o.setAttribute('aria-hidden', 'true')));
+    $('#view').classList.toggle('cut', !soft);
+    caps.forEach((c) => c.classList.toggle('now', c.dataset.v === v));
+    if (img === solid || img.classList.contains('now')) shots.forEach((o) => z(o) > z(img) && o.classList.remove('now')); // still there underneath: uncover it
+    else { img.style.zIndex = ++top; img.classList.add('now'); }
+    if (!soft) settle(img, true);
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', (e) => { own(); show(t, e.detail > 0); }); // detail is 0 for Enter and Space
-    t.addEventListener('pointerenter', () => { new Image().src = src(t.id.slice(4)); }); // ready before the click
+    t.addEventListener('pointerenter', () => { shots[i].loading = 'eager'; }); // ready before the click
     t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { own(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n, false); } });
   });
   place(); addEventListener('resize', () => { seg.classList.remove('glide'); place(); });

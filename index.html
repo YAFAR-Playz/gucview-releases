@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-soon lang="en" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,8 +68,8 @@
     <div class="on" aria-hidden="true"><span>Schedule</span><span>CMS</span><span>Grades</span><span>Mail</span></div>
   </div>
   <div id="view" data-in role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
-    <p id="cap">Your week at a glance, with quizzes and exams placed on the right day.</p>
-    <figure class="shot" id="frame"><img id="pic" data-shot="schedule" src="img/dark-schedule.webp" width="1800" height="1181" alt="The Schedule screen"></figure>
+    <p id="cap"><span data-v="schedule" class="now">Your week at a glance, with quizzes and exams placed on the right day.</span><span data-v="cms" aria-hidden="true">Each course has its own colour, and a mark when there is something new.</span><span data-v="grades" aria-hidden="true">Every course at a glance, with midterms one click away.</span><span data-v="mail" aria-hidden="true">Your GUC inbox, with folders in one row and room to read.</span></p>
+    <figure class="shot" id="frame"><img data-v="schedule" class="now" src="img/dark-schedule.webp" decoding="async" width="1800" height="1181" alt="The Schedule screen"><img data-v="cms" aria-hidden="true" src="img/dark-cms.webp" loading="lazy" decoding="async" width="1800" height="1181" alt="The CMS screen"><img data-v="grades" aria-hidden="true" src="img/dark-grades.webp" loading="lazy" decoding="async" width="1800" height="1181" alt="The Grades screen"><img data-v="mail" aria-hidden="true" src="img/dark-mail.webp" loading="lazy" decoding="async" width="1800" height="1181" alt="The Mail screen"></figure>
   </div>
   <p class="note">Screenshots show an invented student.</p>
 </section>

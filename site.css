@@ -36,7 +36,11 @@ main > section:not(.hero) { width: min(1120px, 100% - 40px); margin: clamp(72px,
 [data-theme=dark] .seg .on { background: #2b3037; }
 #cap { margin: 18px auto 24px; max-width: 34em; min-height: 1.55em; color: var(--ag-ink-soft); }
 #view .shot { position: relative; padding: clamp(8px, 1.2vw, 14px); border-radius: var(--ag-radius-screen); background: var(--ag-ground); } #view .shot img { box-shadow: var(--ag-shadow-card); }
-.leaving { position: absolute; inset: clamp(8px, 1.2vw, 14px); width: calc(100% - 2 * clamp(8px, 1.2vw, 14px)) !important; pointer-events: none; }
+/* The new screen sweeps in over the old one with a soft edge, so the text of the two is never read on top of each other */
+#frame img { -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 88% 0 / 300% 100% no-repeat; mask: linear-gradient(90deg, #000 42%, transparent 58%) 88% 0 / 300% 100% no-repeat; transition: -webkit-mask-position .8s cubic-bezier(.4, 0, .3, 1), mask-position .8s cubic-bezier(.4, 0, .3, 1); } #frame img.now { -webkit-mask-position: 12% 0; mask-position: 12% 0; } #frame img + img { position: absolute; inset: clamp(8px, 1.2vw, 14px); width: calc(100% - 2 * clamp(8px, 1.2vw, 14px)); }
+/* All captions share one place, as tall as the longest, so the window never moves when the text changes */
+#cap { display: grid; } #cap span { grid-area: 1 / 1; opacity: 0; transition: opacity .2s ease; } #cap .now { opacity: 1; transition: opacity .35s ease .15s; }
+#view.cut img, #view.cut span { transition: none; }
 .note { margin-top: 14px; font-size: 15px; color: var(--ag-ink-muted); }
 
 main > section.does { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -109,6 +113,7 @@ footer { margin-top: clamp(72px, 9vw, 120px); padding: 28px clamp(20px, 4vw, 48p
   *, *::before, *::after { animation: none !important; } .hero { animation: calm .4s ease backwards !important; } @keyframes calm { from { opacity: 0; } }
   .js [data-in] { transform: none; } .js [data-in].seen { transition: opacity .4s ease; } .rings circle + circle { transition: none !important; }
   .drop i { top: 60px; } .drop i:nth-child(n+2), .upd span:first-child, .upd i { display: none; } .ping:first-child { opacity: 1; transform: none; }
+  #frame img { -webkit-mask: none; mask: none; opacity: 0; transition: opacity .2s ease; } #frame img.now { opacity: 1; }
   .seg.glide .on { transition: none; } .btn:active, .top nav a:active, .seg button:active { transform: none; }
 }
 @media (hover: hover) and (pointer: fine) { .top nav a:hover { background: var(--ag-ground); color: var(--ag-ink); } .seg button:hover { color: var(--ag-ink); } }
