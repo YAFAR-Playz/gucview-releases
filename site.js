@@ -8,7 +8,6 @@
   document.querySelectorAll('[data-os]').forEach((a) => { a.href = LINK[a.dataset.os]; });
   if (STORE) {
     $('#win-steps').innerHTML = '<li>Open GUCView in the Microsoft Store.</li><li>Choose Install. The Store keeps it up to date.</li>';
-    $('#win-why').textContent = 'Checked and signed by Microsoft, so Windows shows no warning.';
     document.querySelector('#for-win .btn').textContent = 'Get it from Microsoft Store';
   }
 
